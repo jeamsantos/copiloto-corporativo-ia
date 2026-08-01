@@ -158,11 +158,7 @@ def render_sidebar() -> None:
         st.sidebar.info("Demonstração local sem chave de API")
 
 
-def main() -> None:
-    st.set_page_config(page_title=APP_TITLE, page_icon="🤖", layout="wide")
-    initialize_state()
-    render_sidebar()
-
+def render_header() -> None:
     st.title("NexaCopilot")
     st.markdown("### Copiloto corporativo para conhecimento interno")
 
@@ -171,6 +167,8 @@ def main() -> None:
             "Faça perguntas em linguagem natural e receba respostas baseadas nos documentos internos simulados da empresa."
         )
 
+
+def render_chat() -> None:
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
@@ -191,6 +189,51 @@ def main() -> None:
     st.session_state.messages.append({"role": "assistant", "content": final_answer})
     with st.chat_message("assistant"):
         st.markdown(final_answer)
+
+
+def render_about() -> None:
+    st.markdown("## Sobre o projeto")
+    st.write(
+        "O NexaCopilot é um projeto acadêmico de IA Generativa Aplicada ao Desenvolvimento. "
+        "Ele simula um assistente corporativo capaz de responder dúvidas de colaboradores com base em documentos internos."
+    )
+
+    col_problem, col_solution = st.columns(2)
+    with col_problem:
+        st.markdown("### Problema")
+        st.write(
+            "Empresas em crescimento acumulam políticas, procedimentos e treinamentos em vários locais. "
+            "Isso dificulta a busca por respostas e gera perda de produtividade."
+        )
+
+    with col_solution:
+        st.markdown("### Solução")
+        st.write(
+            "A aplicação centraliza uma base de conhecimento e permite consultas em linguagem natural. "
+            "As respostas indicam as fontes consultadas para melhorar transparência e confiança."
+        )
+
+    st.markdown("### Tecnologias")
+    st.write("Python, Streamlit, OpenAI API, Markdown, Git e GitHub.")
+
+    st.markdown("### Uso responsável de IA")
+    st.write(
+        "O copiloto foi desenhado para responder com base no contexto disponível, informar fontes e reconhecer limitações. "
+        "Em um ambiente real, dados sensíveis exigiriam autenticação, controle de acesso, auditoria e políticas de governança."
+    )
+
+
+def main() -> None:
+    st.set_page_config(page_title=APP_TITLE, page_icon="🤖", layout="wide")
+    initialize_state()
+    render_sidebar()
+    render_header()
+
+    chat_tab, about_tab = st.tabs(["Copiloto", "Sobre"])
+    with chat_tab:
+        render_chat()
+    with about_tab:
+        render_about()
 
 
 if __name__ == "__main__":
